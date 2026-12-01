@@ -10,5 +10,6 @@
       {{ range site.Menus.main }}<li><a href="{{ .URL | relLangURL }}">{{ .Name }}</a></li>{{ end }}
       <li><a href="{{ (cond (eq $l "it") "/privacy/" "/privacy/") | relLangURL }}">{{ i18n "privacy" }}</a></li>
     </ul>
+    <div>{{ partial "whatsapp.html" . }}</div>
   </div>
 </footer>

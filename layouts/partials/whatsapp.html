@@ -1,0 +1,25 @@
+{{- /* Pulsante WhatsApp con antispam: il numero non è mai nell'HTML (offuscato in hugo.toml) e viene
+   ricostruito solo dopo: almeno 8 s sulla pagina, un'interazione reale (mouse/tocco/tastiera/scroll),
+   campo esca vuoto e risposta corretta a una somma. Niente servizi esterni. */ -}}
+{{ with site.Params.whatsapp }}{{ $it := eq site.Language.Lang "it" }}
+<div class="wa-box">
+  <button type="button" class="btn wa-open">{{ if $it }}Scrivici su WhatsApp{{ else }}Message us on WhatsApp{{ end }}</button>
+  <form class="wa-check" hidden data-k="{{ . }}">
+    <p>{{ if $it }}Verifica rapida anti-spam: quanto fa{{ else }}Quick anti-spam check: what is{{ end }} <b class="wa-q"></b>?</p>
+    <input class="wa-a" inputmode="numeric" autocomplete="off" size="4" required>
+    <input class="wa-hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+    <button type="submit" class="btn">{{ if $it }}Apri WhatsApp{{ else }}Open WhatsApp{{ end }}</button>
+    <p class="wa-msg" role="status"></p>
+  </form>
+</div>
+<script>
+(()=>{const t0=Date.now();let human=false;['pointerdown','keydown','scroll','touchstart'].forEach(e=>addEventListener(e,()=>human=true,{once:true,passive:true}));
+document.querySelectorAll('.wa-box').forEach(b=>{const f=b.querySelector('.wa-check');const x=2+Math.floor(Math.random()*7),y=2+Math.floor(Math.random()*7);
+b.querySelector('.wa-q').textContent=x+' + '+y;
+b.querySelector('.wa-open').addEventListener('click',()=>{f.hidden=false;b.querySelector('.wa-a').focus()});
+f.addEventListener('submit',ev=>{ev.preventDefault();const m=b.querySelector('.wa-msg');const it={{ $it }};
+if(!human||Date.now()-t0<8000||b.querySelector('.wa-hp').value||+b.querySelector('.wa-a').value!==x+y){m.textContent=it?'Verifica non riuscita, riprova tra qualche secondo.':'Check failed, please try again in a few seconds.';return}
+const n=[...atob(f.dataset.k)].map(c=>String.fromCharCode(c.charCodeAt(0)^23)).reverse().join('');
+window.open('https://wa.me/'+n,'_blank','noopener')});});})();
+</script>
+{{ end }}
