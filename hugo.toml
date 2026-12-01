@@ -16,8 +16,8 @@ disableKinds = ["taxonomy", "term", "RSS"]
   reaNumber = "REA LT-324740"
   address = "Via dei Martiri del Lavoro 12, 04010 Norma (LT)"
   email = "coop@tesla3000.it"
-  whatsapp = ""                           # numero WhatsApp (formato 39XXXXXXXXXX)
-  formEndpoint = ""                       # URL POST del modulo; vuoto = fallback mailto
+  whatsapp = ""                           # numero WhatsApp (formato 39XXXXXXXXXX); vuoto = nessun link WhatsApp sul sito
+  formEndpoint = "https://api.tesla3000.it/contact"  # POST JSON (worker/tesla3000_contact.py in EORbusiness); vuoto = mailto
   githubOrg = "tesla3000"
 
 [languages]

@@ -1,14 +1,35 @@
+{{/* Modulo contatti. Con JS: JSON via fetch a params.formEndpoint (api.tesla3000.it). Senza JS: mailto (fallback). */}}
 {{ $l := site.Language.Lang }}
-<form id="cf" class="form" method="post" action="{{ with site.Params.formEndpoint }}{{ . }}{{ else }}mailto:{{ site.Params.email }}{{ end }}" data-endpoint="{{ site.Params.formEndpoint }}" data-mailto="{{ site.Params.email }}" data-ok="{{ i18n "form_ok" }}" data-err="{{ i18n "form_err" }}" data-lang="{{ $l }}">
-  <label>{{ i18n "form_name" }}<input name="name" required autocomplete="name"></label>
-  <label>{{ i18n "form_email" }}<input name="email" type="email" required autocomplete="email"></label>
-  <label>{{ i18n "form_role" }}<input name="role" placeholder="{{ if eq $l "it" }}es. sviluppatrice, traduttore, musicista{{ else }}e.g. developer, translator, musician{{ end }}"></label>
-  <label>{{ i18n "form_clients" }}<input name="clients" placeholder="{{ if eq $l "it" }}es. USA, Germania{{ else }}e.g. USA, Germany{{ end }}"></label>
-  <label>{{ i18n "form_message" }}<textarea name="message" rows="5" required></textarea></label>
-  <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <label class="chk"><input type="checkbox" name="privacy" required> <span>{{ i18n "form_privacy" }} <a href="{{ "/privacy/" | relLangURL }}">{{ i18n "privacy" }}</a></span></label>
+{{ $opt := printf " <small>(%s)</small>" (i18n "form_optional") | safeHTML }}
+<form id="cf" class="form" method="post" enctype="text/plain" action="mailto:{{ site.Params.email }}" novalidate
+  data-endpoint="{{ site.Params.formEndpoint }}" data-mailto="{{ site.Params.email }}" data-lang="{{ $l }}"
+  data-ok="{{ i18n "form_ok" }}" data-err="{{ i18n "form_err" }}" data-sending="{{ i18n "form_sending" }}" data-phone="{{ i18n "form_phone_needed" }}">
+  <label>{{ i18n "form_name" }}<input name="name" required maxlength="120" autocomplete="name"></label>
+  <label>{{ i18n "form_email" }}<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+  <label>{{ i18n "form_phone" }}{{ $opt }}<input name="phone" type="tel" maxlength="25" autocomplete="tel" inputmode="tel"></label>
+  <label>{{ i18n "form_role" }}<input name="role" required maxlength="200" placeholder="{{ i18n "form_role_ph" }}"></label>
+  {{ $sel := slice
+    (dict "n" "clients" "o" (slice "it" "abroad" "both" "none"))
+    (dict "n" "turnover" "o" (slice "lt15" "15_30" "30_60" "gt60" "unknown"))
+    (dict "n" "situation" "o" (slice "vat" "employee" "unemployed" "student" "retired" "other"))
+    (dict "n" "start" "o" (slice "now" "1_3m" "later" "info")) }}
+  {{ range $sel }}{{ $n := .n }}
+  <label>{{ i18n (printf "form_%s" $n) }}<select name="{{ $n }}" required>
+    <option value="">{{ i18n "form_select" }}</option>
+    {{ range .o }}<option value="{{ replace . "_" "-" }}">{{ i18n (printf "form_%s_%s" $n .) }}</option>{{ end }}
+  </select></label>
+  {{ end }}
+  <label>{{ i18n "form_message" }}<textarea name="message" rows="5" required maxlength="4000" placeholder="{{ i18n "form_message_ph" }}"></textarea></label>
+  <fieldset class="radios"><legend>{{ i18n "form_contact_pref" }}</legend>
+    <label><input type="radio" name="contact_pref" value="email" checked> Email</label>
+    <label><input type="radio" name="contact_pref" value="phone"> {{ i18n "form_contact_phone" }}</label>
+    <label><input type="radio" name="contact_pref" value="whatsapp"> WhatsApp</label>
+  </fieldset>
+  <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+  <label class="chk"><input type="checkbox" name="privacy" required> <span>{{ i18n "form_privacy" }} <a href="{{ "/privacy/" | relLangURL }}">{{ i18n "form_privacy_link" }}</a> {{ i18n "form_privacy_tail" }}</span></label>
+  <label class="chk"><input type="checkbox" name="newsletter"> <span>{{ i18n "form_newsletter" }}</span></label>
   <button class="btn" type="submit">{{ i18n "form_send" }}</button>
-  {{ if not site.Params.formEndpoint }}<p class="note">{{ i18n "form_mailto_note" }}</p>{{ end }}
+  <noscript><p class="note">{{ i18n "form_mailto_note" }}</p></noscript>
   <p class="msg" role="status" aria-live="polite"></p>
 </form>
 {{ $js := resources.Get "js/form.js" | minify | fingerprint }}

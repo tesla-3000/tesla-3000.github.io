@@ -39,6 +39,8 @@ td.ours{font-weight:700;color:var(--forest)}td.src,td.math{color:var(--muted);fo
 .note{color:var(--muted);font-size:.9rem}
 .faq details{background:#fff;border:2px solid var(--line);border-radius:10px;padding:12px 16px;margin:10px 0}.faq summary{font-weight:700;cursor:pointer}
 .cta-box{background:var(--amber);border:2px solid var(--ink);border-radius:var(--r);padding:20px;margin:2em 0;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.cta-box p{margin:0;font-weight:700}
-.form{display:grid;gap:14px;max-width:560px}.form label{display:grid;gap:4px;font-weight:600}.form input,.form textarea{font:inherit;padding:.6em;border:2px solid var(--ink);border-radius:8px;background:#fff}
+.form{display:grid;gap:14px;max-width:560px}.form label{display:grid;gap:4px;font-weight:600}.form input,.form textarea,.form select{font:inherit;padding:.6em;border:2px solid var(--ink);border-radius:8px;background:#fff}
 .form .chk{display:flex;gap:8px;font-weight:400;align-items:flex-start}.hp{position:absolute;left:-9999px}.msg{font-weight:700;color:var(--forest)}
 .foot{background:var(--ink);color:var(--paper);margin-top:0}.foot-in{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:36px 16px}.foot a{color:var(--paper)}.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+
+.form small{font-weight:400;color:var(--muted)}.form .radios{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 18px}.form .radios legend{font-weight:600;margin-bottom:4px;padding:0}.form .radios label{display:flex;gap:6px;align-items:center;font-weight:400}.form .radios input{width:auto}.form button[disabled]{opacity:.6}.msg.err{color:#b3261e}
