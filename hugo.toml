@@ -14,6 +14,7 @@ disableKinds = ["taxonomy", "term", "RSS"]
   legalName = "Tesla 3000 Società Cooperativa"
   pec = "tesla3000soccoop@pec.it"
   reaNumber = "REA LT-324740"
+  alboCoop = "Albo Società Cooperative n. C142551"
   address = "Via dei Martiri del Lavoro 12, 04010 Norma (LT)"
   email = "coop@tesla3000.it"
   whatsapp = "LiMnJicvJicjJC4k"   # numero WhatsApp offuscato (cifre invertite, XOR 23, base64): mai in chiaro nell'HTML; vuoto = nessun link
